@@ -2,4 +2,4 @@ SpamTagger-Bootc is responsible for building [SpamTagger](https://github.com/Spa
 
 Important articles:
 
-* [Building local containers and images](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Building) 
+* [Building Local Images](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Building) 
