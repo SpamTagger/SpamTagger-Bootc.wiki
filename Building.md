@@ -64,6 +64,20 @@ localhost/spamtagger-bootc                 spamtagger-plus-10             12f425
 localhost/spamtagger-bootc                 spamtagger-plus-10-20250903    12f425636804  2 hours ago    2.76 GB
 ```
 
+### Run tests
+
+Currently the only tests are for the application's Perl code only, so unless you have modified the container build step to pull from somewhere other than the [official repository](https://github.com/SpamTagger/SpamTagger-Plus) then you shouldn't need to run the tests.
+
+```
+just test-container $variant $version $registry
+```
+
+See the previous step for `$variant` and `$version` options.
+
+`$registry` is the container registry and can be `localhost`, `ghcr.io/spamtagger` or any other registry with a `/spamtagger-bootc:$variant-$version` image. Default if omitted: `localhost` which is the only option you should choose if you just build the container without pushing it to a registry.
+
+Failures will cause the GitHub workflow to fail as a safeguard against pushing broken images. You can take this under advisement if you are testing changes to the SpamTagger-Plus source.
+
 ### Build VM Disk
 
 You can build a QCOW2 disk image with the following command:
