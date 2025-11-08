@@ -39,6 +39,8 @@ If you don't have `git`, you can click `<> Code` on the [repository homepage](ht
 
 ### Build a container image
 
+NOTE: If you are going to be running `build-disk` the disk needs to be built by the 'root' user. This means that the container image needs to be accessible to 'root'. If you want to use the upstream container image, you can point to the registry at that time. However, if you want to use a container image built on your own machine, you will need to run `sudo just build-container ...` to add it to the 'root' users container list.
+ 
 To build a container image, run:
 
 ```
@@ -47,7 +49,7 @@ just build-container $variant $version
 
 `$variant` is the product version and can be `spamtagger` or `spamtagger-plus`. Default if omitted: `spamtagger-plus`.
 
-`$version` is the CentOS Stream version and can be `10`. Default if omitted: `10`.
+`$version` is the OS version. Default if omitted: `13`.
 
 If successful, this should create the specified image within your local image store. You can check this with:
 
@@ -80,7 +82,9 @@ Failures will cause the GitHub workflow to fail as a safeguard against pushing b
 
 ### Build VM Disk
 
-You can build a QCOW2 disk image with the following command:
+As noted above, the disk will be built as 'root'. Your user must have 'sudo' permissions and the container image must be in accessible to the 'root' user.
+
+You can build a .img disk image with the following command:
 
 ```
 just build-disk $variant $version $registry
@@ -96,10 +100,10 @@ If successful, you will find the specified image at `build/disks/$variant-$versi
 
 ### Convert to a Different VM Disk Format
 
-You can optionally convert a QCOW2 image which was produced in the previous step to VHDX or VMDK with disk image with the following command:
+You can optionally convert the .img image which was produced in the previous step to QCOW2, VHDX or VMDK with disk image with the following command:
 
 ```
-just convert-disk $variant $version $diskformat
+just convert-disk $diskformat $variant $version
 ```
 
 See the `Build VM Disk` step for `$variant` and `$version` options.
@@ -125,7 +129,7 @@ You can optionally bundle VM disk images as they are for release. This simply cr
 You can do this with:
 
 ```
-just bundle-vm $variant $version $vmformat
+just bundle-vm $vmformat $variant $version
 ```
 
 See the `Build VM Disk` step for `$variant` and `$version` options.
