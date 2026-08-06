@@ -1,8 +1,8 @@
-# Building Local Images
+## 🏗️ Building Local Images 🏗️
 
 All of the tools to build [SpamTagger](https://github.com/SpamTagger/SpamTagger) and [SpamTagger Plus](https://github.com/SpamTagger/SpamTagger-Plus) containers and images are public in this repository. This means that anyone is capable of building the containers and images themselves.
 
-## Why build your own?
+## 👷‍♂️ Why Build Your Own Image? 👷‍♀️
 
 There are several reasons why you might want to build the containers and images yourself:
 
@@ -11,7 +11,7 @@ There are several reasons why you might want to build the containers and images 
 * Participate in SpamTagger development - If you wish to contribute changes, then it may be necessary to verify that those changes don't break anything with the build process. You can use this tool to build images with your contributions baked in.
 * For fun! - It is just neat to go through the process of building an entire operating system from scratch, even if it only requires a couple of commands to do. Have a look at this repository's source to see what it is doing.
 
-## Prerequisites
+## ✅ Prerequisites ✅
 
 Using this repository to build images requires the following:
 
@@ -25,7 +25,7 @@ Using this repository to build images requires the following:
 - `skopeo` - Required to fetch details from existing images in the registry.
 - `podman-machine` (optional) - Only required for building VM disk images and ISOs.
 
-## Building
+## 🔨 Building 🔨
 
 ### Clone this Repository
 
