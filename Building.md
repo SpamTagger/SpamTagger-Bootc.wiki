@@ -25,6 +25,15 @@ Using this repository to build images requires the following:
 - `skopeo` - Required to fetch details from existing images in the registry.
 - `podman-machine` (optional) - Only required for building VM disk images and ISOs.
 
+## 👨‍💻 Applying Custom Code 👩‍💻
+
+If you are building an image because you want to incorporate custom changes to the application code, the simplest way to do this is to substitute in you modified [SpamTagger](https://github.com/SpamTagger/SpamTagger) application repository and have the build include it as `/usr/spamtagger` instead. There are two ways to do this:
+
+* Custom remote - If you include the flag `APP_REPO=https://path.to/your/repo` then this repository will be cloned instead of the official `https://github.com/SpamTagger/SpamTagger` at build time.
+* Local repo - If you provide the flag `APP_REPO=local/path` (ie. anything not starting with `http`), then the contents of that folder will be attempted to be used. Note that it must be within the `container` in order to be read and the `container/local_repo` directory is specifically reserved for this purpose in `.gitignore`, so it is recommended that you use this path. The contents of this directory will be copied in during the build instead of cloning anything remotely. 
+
+In either case, your custom application code will be stored at `/usr/spamtagger` instead of the official code and any build scripts within that repo will execute during the build instead of the official ones.
+
 ## 🔨 Building 🔨
 
 ### Clone this Repository
