@@ -6,7 +6,7 @@ All of the tools to build [SpamTagger](https://github.com/SpamTagger/SpamTagger)
 
 There are several reasons why you might want to build the containers and images yourself:
 
-* Verify the integrity of official images - Builds should be [mostly reproducible](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Reproducibility], so if you are to build them on your machine, they should have matching `digest` values.
+* Verify the integrity of official images - Builds should be [mostly reproducible](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Reproducibility), so if you are to build them on your machine, they should have matching `digest` values.
 * [Build modified images](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Custom-Images) - If there is an additional package or configuration changes you would like to bake into the images, you have the option to either fork this repository create your own container build which builds from it with `FROM ghcr.io/spamtagger/spamtagger-bootc:<tag>` as described below.
 * Participate in [SpamTagger development](https://github.com/SpamTagger/SpamTagger/wiki/Contributing-Guide) - If you wish to contribute changes, then it may be necessary to verify that those changes don't break anything with the build process. You can use this tool to build images with your contributions baked in.
 * For fun! - It is just neat to go through the process of building an entire operating system up from core components, even if it only requires a couple of commands to do. Have a look at the [Architecture](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Architecture) document and this repository's source to see what it is doing.
