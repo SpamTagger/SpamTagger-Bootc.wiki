@@ -1,4 +1,6 @@
-There are a few distinct ways to build and maintain custom images with different benefits and limitations in terms of maintainability. Here, we will describe them from simplest (and typically most limited), to the most complicated (and typically best option for the long-term).
+There are a few distinct ways to build and maintain custom images with different benefits and limitations in terms of maintainability. Here, we will describe them from simplest (and typically most limited), to the most complicated (and typically most robust option for the long-term).
+
+For information on actually building the images, regardless of the method you are taking, see [this article](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Building).
 
 ## ❗ Before You Go Too Far... ❗
 
