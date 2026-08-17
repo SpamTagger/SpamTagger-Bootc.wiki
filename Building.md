@@ -6,10 +6,12 @@ All of the tools to build [SpamTagger](https://github.com/SpamTagger/SpamTagger)
 
 There are several reasons why you might want to build the containers and images yourself:
 
-* Verify the integrity of official images - Builds should be entirely reproducible, so if you are to build them on your machine, they should have the same checksums (assuming the SpamTagger-Bootc and SpamTagger(-Plus) repositories are on the same commit).
-* Build modified images - If there is an additional package or configuration which you would like to bake into the images, you have the option to modify a local copy of this repository and then follow the instructions below.
-* Participate in SpamTagger development - If you wish to contribute changes, then it may be necessary to verify that those changes don't break anything with the build process. You can use this tool to build images with your contributions baked in.
-* For fun! - It is just neat to go through the process of building an entire operating system from scratch, even if it only requires a couple of commands to do. Have a look at this repository's source to see what it is doing.
+* Verify the integrity of official images - Builds should be [mostly reproducible](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Reproducibility], so if you are to build them on your machine, they should have matching `digest` values.
+* [Build modified images](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Custom-Images) - If there is an additional package or configuration changes you would like to bake into the images, you have the option to either fork this repository create your own container build which builds from it with `FROM ghcr.io/spamtagger/spamtagger-bootc:<tag>` as described below.
+* Participate in [SpamTagger development](https://github.com/SpamTagger/SpamTagger/wiki/Contributing-Guide) - If you wish to contribute changes, then it may be necessary to verify that those changes don't break anything with the build process. You can use this tool to build images with your contributions baked in.
+* For fun! - It is just neat to go through the process of building an entire operating system up from core components, even if it only requires a couple of commands to do. Have a look at the [Architecture](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Architecture) document and this repository's source to see what it is doing.
+
+The various use-cases for building custom images will be discussed in order of complexity below.
 
 ## ✅ Prerequisites ✅
 
@@ -25,14 +27,9 @@ Using this repository to build images requires the following:
 - `skopeo` - Required to fetch details from existing images in the registry.
 - `podman-machine` (optional) - Only required for building VM disk images and ISOs.
 
-## 👨‍💻 Applying Custom Code 👩‍💻
+## 🔍 Verifying the Image 🔍
 
-If you are building an image because you want to incorporate custom changes to the application code, the simplest way to do this is to substitute in you modified [SpamTagger](https://github.com/SpamTagger/SpamTagger) application repository and have the build include it as `/usr/spamtagger` instead. There are two ways to do this:
-
-* Custom remote - If you include the flag `APP_REPO=https://path.to/your/repo` then this repository will be cloned instead of the official `https://github.com/SpamTagger/SpamTagger` at build time.
-* Local repo - If you provide the flag `APP_REPO=local/path` (ie. anything not starting with `http`), then the contents of that folder will be attempted to be used. Note that it must be within the `container` in order to be read and the `container/local_repo` directory is specifically reserved for this purpose in `.gitignore`, so it is recommended that you use this path. The contents of this directory will be copied in during the build instead of cloning anything remotely. 
-
-In either case, your custom application code will be stored at `/usr/spamtagger` instead of the official code and any build scripts within that repo will execute during the build instead of the official ones.
+There is a [dedicated article](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Reproducibility) discussing the methods and limitations for verifying the upstream image.
 
 ## 🔨 Building 🔨
 
