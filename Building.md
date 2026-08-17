@@ -1,6 +1,6 @@
 ## 🏗️ Building Local Images 🏗️
 
-All of the tools to build [SpamTagger](https://github.com/SpamTagger/SpamTagger) and [SpamTagger Plus](https://github.com/SpamTagger/SpamTagger-Plus) containers and images are public in this repository. This means that anyone is capable of building the containers and images themselves.
+All of the tools to build [SpamTagger](https://github.com/SpamTagger/SpamTagger) and [SpamTagger Core](https://github.com/SpamTagger/SpamTagger-Core) containers and images are public in this repository. This means that anyone is capable of building the containers and images themselves.
 
 ## 👷‍♂️ Why Build Your Own Image? 👷‍♀️
 
@@ -53,7 +53,7 @@ To build a container image, run:
 just build-container $variant $version
 ```
 
-`$variant` is the product version and can be `spamtagger` or `spamtagger-plus`. Default if omitted: `spamtagger-plus`.
+`$variant` is the product version and can be `spamtagger` or `spamtagger-core`. Default if omitted: `spamtagger`.
 
 `$version` is the OS version. Default if omitted: `13`.
 
@@ -67,14 +67,14 @@ which should show the image with each of the version tags, like:
 
 ```
 REPOSITORY                                 TAG                            IMAGE ID      CREATED        SIZE
-localhost/spamtagger-bootc                 spamtagger-plus                12f425636804  2 hours ago    2.76 GB
-localhost/spamtagger-bootc                 spamtagger-plus-10             12f425636804  2 hours ago    2.76 GB
-localhost/spamtagger-bootc                 spamtagger-plus-10-20250903    12f425636804  2 hours ago    2.76 GB
+localhost/spamtagger-bootc                 spamtagger                     12f425636804  2 hours ago    2.76 GB
+localhost/spamtagger-bootc                 spamtagger-13                  12f425636804  2 hours ago    2.76 GB
+localhost/spamtagger-bootc                 spamtagger-13-20250903         12f425636804  2 hours ago    2.76 GB
 ```
 
 ### Run tests
 
-Currently the only tests are for the application's Perl code only, so unless you have modified the container build step to pull from somewhere other than the [official repository](https://github.com/SpamTagger/SpamTagger-Plus) then you shouldn't need to run the tests.
+Currently the only tests are for the application's Perl code only, so unless you have modified the container build step to pull from somewhere other than the [official repository](https://github.com/SpamTagger/SpamTagger) then you shouldn't need to run the tests.
 
 ```
 just test-container $variant $version $registry
@@ -84,7 +84,7 @@ See the previous step for `$variant` and `$version` options.
 
 `$registry` is the container registry and can be `localhost`, `ghcr.io/spamtagger` or any other registry with a `/spamtagger-bootc:$variant-$version` image. Default if omitted: `localhost` which is the only option you should choose if you just build the container without pushing it to a registry.
 
-Failures will cause the GitHub workflow to fail as a safeguard against pushing broken images. You can take this under advisement if you are testing changes to the SpamTagger-Plus source.
+Failures will cause the GitHub workflow to fail as a safeguard against pushing broken images. You can take this under advisement if you are testing changes to the SpamTagger source.
 
 ### Build VM Disk
 
